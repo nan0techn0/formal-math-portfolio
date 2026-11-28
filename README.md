@@ -8,6 +8,7 @@ Upstream PR status was checked on 28 November 2026.
 
 | Problem | Contribution | Upstream PR | Source |
 | --- | --- | --- | --- |
+| OEIS A217703 | Lean disproof of the sign conjecture, part (ii) | [#8531](https://github.com/google-deepmind/formal-conjectures/pull/8531) · Open | [Patch](contributions/8531.patch) · [Lean proof](proofs/A217703Proof.lean) |
 | Bala’s fourth conjecture | Half-block reduction | [#8450](https://github.com/google-deepmind/formal-conjectures/pull/8450) · Open | [Patch](contributions/8450.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/b11583c2e19c381ba98584d9dd03fef04f7988a4/FormalConjectures/OEIS/79727.lean) |
 | Erdős problem 358 | Formalization of a known identity | [#8442](https://github.com/google-deepmind/formal-conjectures/pull/8442) · Open | [Patch](contributions/8442.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/b5d17ed5a43926ce019270866d8724a8e2433fdd/FormalConjectures/ErdosProblems/358.lean) |
 | Erdős problem 554 | One-colour case | [#8439](https://github.com/google-deepmind/formal-conjectures/pull/8439) · Open | [Patch](contributions/8439.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a95dcf2af939ed382fbd39455b9cded14a4c8848/FormalConjectures/ErdosProblems/554.lean) |
@@ -16,6 +17,18 @@ Upstream PR status was checked on 28 November 2026.
 | Monochromatic quantum graphs | Real-to-complex reduction | [#8374](https://github.com/google-deepmind/formal-conjectures/pull/8374) · Closed (see desc) | [Patch](contributions/8374.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a7bdad02e184a7e06d1d711651baf93165a5bb8e/FormalConjectures/Paper/MonochromaticQuantumGraph.lean) |
 
 ## What the proofs cover
+
+### OEIS A217703
+
+`OeisA217703.SignCertificate.conjecture_2_verified` disproves the proposed sign pattern by showing that the term at index 81935 is positive. The kernel checks 82 blocks of integer interval calculations.
+
+Build target `FormalConjectures.OEIS.«217703»`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`. From that Formal Conjectures checkout, build the target and run:
+
+```sh
+lake env lean -DwarningAsError=true ../formal-math-portfolio/proofs/A217703Proof.lean
+```
+
+The final theorem's axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
 ### Bala’s fourth conjecture
 
@@ -53,7 +66,7 @@ The proposed proof rules out real solutions with six vertices and three colours 
 
 Build target `FormalConjectures.Paper.MonochromaticQuantumGraph`. Upstream base `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`.
 
-The five open PRs record scoped Lean builds and axiom checks. Each checked declaration uses only `propext`, `Classical.choice`, and `Quot.sound`. The closed quantum graph PR is included as a historical submission. Codex assisted with developing, formalizing, or checking contributions, as disclosed in the linked PRs.
+The open PRs record scoped Lean builds and axiom checks. Each checked declaration uses only `propext`, `Classical.choice`, and `Quot.sound`. The closed quantum graph PR is included as a historical submission. Codex assisted with developing, formalizing, or checking contributions, as disclosed in the linked PRs.
 
 ## Reproduce a contribution
 
