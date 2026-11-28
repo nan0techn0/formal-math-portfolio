@@ -1,4 +1,4 @@
-# Aaron Julien’s formal math portfolio
+# Aaron Julien’s formal math portfolio of AI-assisted proofs
 
 This repository archives my Lean 4 contributions to [Google DeepMind’s Formal Conjectures](https://github.com/google-deepmind/formal-conjectures). Each entry links to the pull request, its exact submitted Lean source, and a patch that can be applied to the upstream revision used for that contribution.
 
