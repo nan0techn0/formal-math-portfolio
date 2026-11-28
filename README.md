@@ -1,0 +1,73 @@
+# Aaron Julien’s formal math portfolio
+
+This repository archives my Lean 4 contributions to [Google DeepMind’s Formal Conjectures](https://github.com/google-deepmind/formal-conjectures). Each entry links to the pull request, its exact submitted Lean source, and a patch that can be applied to the upstream revision used for that contribution.
+
+## Contributions
+
+Upstream PR status was checked on 28 November 2026.
+
+| Problem | Contribution | Upstream PR | Source |
+| --- | --- | --- | --- |
+| Bala’s fourth conjecture | Half-block reduction | [#8450](https://github.com/google-deepmind/formal-conjectures/pull/8450) · Open | [Patch](contributions/8450.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/b11583c2e19c381ba98584d9dd03fef04f7988a4/FormalConjectures/OEIS/79727.lean) |
+| Erdős problem 358 | Formalization of a known identity | [#8442](https://github.com/google-deepmind/formal-conjectures/pull/8442) · Open | [Patch](contributions/8442.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/b5d17ed5a43926ce019270866d8724a8e2433fdd/FormalConjectures/ErdosProblems/358.lean) |
+| Erdős problem 554 | One-colour case | [#8439](https://github.com/google-deepmind/formal-conjectures/pull/8439) · Open | [Patch](contributions/8439.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a95dcf2af939ed382fbd39455b9cded14a4c8848/FormalConjectures/ErdosProblems/554.lean) |
+| Petersen graph | Girth test | [#8444](https://github.com/google-deepmind/formal-conjectures/pull/8444) · Open | [Patch](contributions/8444.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/33144c15793742d682fb79ef60e730f17f4ed28a/FormalConjectures/WrittenOnTheWallII/Test.lean) |
+| Six-cycle graph | Girth test | [#8443](https://github.com/google-deepmind/formal-conjectures/pull/8443) · Open | [Patch](contributions/8443.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/f3cecd7da1593617216104d3c9b33ae2c816d698/FormalConjectures/WrittenOnTheWallII/Test.lean) |
+| Monochromatic quantum graphs | Real-to-complex reduction | [#8374](https://github.com/google-deepmind/formal-conjectures/pull/8374) · Closed, superseded | [Patch](contributions/8374.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a7bdad02e184a7e06d1d711651baf93165a5bb8e/FormalConjectures/Paper/MonochromaticQuantumGraph.lean) |
+
+## What the proofs cover
+
+### Bala’s fourth conjecture
+
+`OeisA79727.conjecture4_of_half_blocks` proves that the squarefree divisibility conjecture follows from divisibility of each eligible prime’s half-block sum by its square. Lucas’s theorem handles the omitted tails. The uniform half-block congruence remains unproved in Lean.
+
+Build target `FormalConjectures.OEIS.«79727»`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`.
+
+### Erdős problem 358
+
+`Erdos358.f_id` counts representations of a positive integer as a sum of consecutive positive integers by its odd divisors. The Lean statement also covers zero. The bijection uses the interval length and endpoint sum.
+
+Build target `FormalConjectures.ErdosProblems.«358»`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`.
+
+### Erdős problem 554
+
+The one-colour Ramsey number of the five-cycle is five. The proof uses the complete colour class and the required number of vertices.
+
+Build target `FormalConjectures.ErdosProblems.«554»`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`.
+
+### Petersen graph
+
+An explicit five-cycle gives the upper bound. Kernel-checked finite decisions exclude triangles and four-cycles.
+
+Build target `FormalConjectures.WrittenOnTheWallII.Test`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`.
+
+### Six-cycle graph
+
+A six-cycle gives the upper bound. Bipartiteness excludes odd cycles, and a kernel-checked finite decision excludes four-cycles.
+
+Build target `FormalConjectures.WrittenOnTheWallII.Test`. Upstream base `f606af160664c5a10952e9a957b100a1cd45bbeb`.
+
+### Monochromatic quantum graphs
+
+The proposed proof rules out real solutions with six vertices and three colours by embedding their weights in the complex numbers and applying the complex result. Upstream closed this PR in favor of [#8283](https://github.com/google-deepmind/formal-conjectures/pull/8283). This entry archives the submitted version.
+
+Build target `FormalConjectures.Paper.MonochromaticQuantumGraph`. Upstream base `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`.
+
+The five open PRs record scoped Lean builds and axiom checks. Each checked declaration uses only `propext`, `Classical.choice`, and `Quot.sound`. The closed quantum graph PR is included as a historical submission. Codex assisted with developing, formalizing, or checking contributions, as disclosed in the linked PRs.
+
+## Reproduce a contribution
+
+From a clean checkout of Formal Conjectures, check out the entry’s pinned upstream base. Apply its patch and build the listed module. For example, for Bala’s reduction, with the two repositories cloned side by side:
+
+```sh
+git checkout --detach f606af160664c5a10952e9a957b100a1cd45bbeb
+git apply ../formal-math-portfolio/contributions/8450.patch
+lake exe cache get
+lake --wfail build 'FormalConjectures.OEIS.«79727»'
+```
+
+In a Lean file importing that module, run `#print axioms OeisA79727.conjecture4_of_half_blocks` to inspect the dependencies of the reduction. Use a separate clean checkout or worktree for each patch.
+
+## License and attribution
+
+The archived patches come from Formal Conjectures and retain its [Apache 2.0 license](LICENSE) and upstream copyright notices. The linked problem sources and existing results are credited in the original Lean modules and pull requests.
