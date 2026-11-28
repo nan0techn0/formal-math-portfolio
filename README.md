@@ -13,7 +13,7 @@ Upstream PR status was checked on 28 November 2026.
 | Erdős problem 554 | One-colour case | [#8439](https://github.com/google-deepmind/formal-conjectures/pull/8439) · Open | [Patch](contributions/8439.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a95dcf2af939ed382fbd39455b9cded14a4c8848/FormalConjectures/ErdosProblems/554.lean) |
 | Petersen graph | Girth test | [#8444](https://github.com/google-deepmind/formal-conjectures/pull/8444) · Open | [Patch](contributions/8444.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/33144c15793742d682fb79ef60e730f17f4ed28a/FormalConjectures/WrittenOnTheWallII/Test.lean) |
 | Six-cycle graph | Girth test | [#8443](https://github.com/google-deepmind/formal-conjectures/pull/8443) · Open | [Patch](contributions/8443.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/f3cecd7da1593617216104d3c9b33ae2c816d698/FormalConjectures/WrittenOnTheWallII/Test.lean) |
-| Monochromatic quantum graphs | Real-to-complex reduction | [#8374](https://github.com/google-deepmind/formal-conjectures/pull/8374) · Closed, in favour of another shorter PR | [Patch](contributions/8374.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a7bdad02e184a7e06d1d711651baf93165a5bb8e/FormalConjectures/Paper/MonochromaticQuantumGraph.lean) |
+| Monochromatic quantum graphs | Real-to-complex reduction | [#8374](https://github.com/google-deepmind/formal-conjectures/pull/8374) · Closed (see desc) | [Patch](contributions/8374.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a7bdad02e184a7e06d1d711651baf93165a5bb8e/FormalConjectures/Paper/MonochromaticQuantumGraph.lean) |
 
 ## What the proofs cover
 
