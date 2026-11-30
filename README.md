@@ -1,13 +1,14 @@
 # Aaron Julien’s formal math portfolio of AI-assisted proofs
 
-This repository archives my Lean 4 contributions to [Google DeepMind’s Formal Conjectures](https://github.com/google-deepmind/formal-conjectures). Each entry links to the pull request, its exact submitted Lean source, and a patch that can be applied to the upstream revision used for that contribution.
+This repository archives my Lean 4 contributions to [Google DeepMind’s Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) and [pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs). Each entry links to the pull request, its exact submitted Lean source, and a patch that can be applied to the upstream revision used for that contribution.
 
 ## Contributions
 
-Upstream PR status was checked on 28 November 2026.
+Formal Conjectures PR statuses were checked on 28 November 2026.
 
 | Problem | Contribution | Upstream PR | Source | Technical report |
 | --- | --- | --- | --- | --- |
+| L-meta-5873 | Vertex-cover extension reduced to two budget cases | [#23313](https://github.com/open-goat/pequalnp-proofs/pull/23313) · Merged | [Patch](contributions/pequalnp-23313.patch) · [Lean source](https://github.com/open-goat/pequalnp-proofs/blob/69b33050bfb8ce3bed119f828a046d789a0e473a/lean/PEqualNP/Outside/R_meta_5873_42.lean) | — |
 | Union-closed sets constant | Proof of the $1/2$ upper bound | [#8534](https://github.com/google-deepmind/formal-conjectures/pull/8534) · Open | [Patch](contributions/8534.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/71d50e98e7d4d5b45d0e71ed43ec8f53933f6488/FormalConjectures/OptimizationConstants/6a.lean) | [<img src="Technical%20Reports/previews/8534-union-closed-upper-bound.png" width="100" alt="First page of report 8534">](Technical%20Reports/8534-union-closed-upper-bound.pdf)<br>[Open PDF](Technical%20Reports/8534-union-closed-upper-bound.pdf) |
 | Erdős problem 494 | Product counterexample | [#8533](https://github.com/google-deepmind/formal-conjectures/pull/8533) · Open | [Patch](contributions/8533.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/bb552705ebdb4f2bd2a7f3f9aae5c9d08e66f288/FormalConjectures/ErdosProblems/494.lean) | [<img src="Technical%20Reports/previews/8533-erdos-494-product-counterexample.png" width="100" alt="First page of report 8533">](Technical%20Reports/8533-erdos-494-product-counterexample.pdf)<br>[Open PDF](Technical%20Reports/8533-erdos-494-product-counterexample.pdf) |
 | OEIS A217703 | Lean disproof of the sign conjecture, part (ii) | [#8531](https://github.com/google-deepmind/formal-conjectures/pull/8531) · Open | [Patch](contributions/8531.patch) · [Lean proof](proofs/A217703Proof.lean) | [<img src="Technical%20Reports/previews/8531-a217703-sign-counterexample.png" width="100" alt="First page of report 8531">](Technical%20Reports/8531-a217703-sign-counterexample.pdf)<br>[Open PDF](Technical%20Reports/8531-a217703-sign-counterexample.pdf) |
@@ -19,6 +20,12 @@ Upstream PR status was checked on 28 November 2026.
 | Monochromatic quantum graphs | Real-to-complex reduction | [#8374](https://github.com/google-deepmind/formal-conjectures/pull/8374) · Closed (see desc) | [Patch](contributions/8374.patch) · [Lean source](https://github.com/nan0techn0/formal-conjectures/blob/a7bdad02e184a7e06d1d711651baf93165a5bb8e/FormalConjectures/Paper/MonochromaticQuantumGraph.lean) | [<img src="Technical%20Reports/previews/8374-quantum-graph-reduction.png" width="100" alt="First page of report 8374">](Technical%20Reports/8374-quantum-graph-reduction.pdf)<br>[Open PDF](Technical%20Reports/8374-quantum-graph-reduction.pdf) |
 
 ## What the proofs cover
+
+### L-meta-5873
+
+`PEqualNP.Outside.R_meta_5873_42` uses kernel-checked finite computation to extend a minimum vertex cover of the edge-deleted graph to a vertex cover of the original 11-vertex graph. The theorem leaves two cases as hypotheses for the extension budget $q = B - |U|$. The first has $q \le 3$, tightened to $q \le 2$ when $|U| = 4$. The second has $|U| \ge 8$ and $4 \le q \le 6$, tightened to $q = 4$ when $|U| \le 11$ and $q \le 5$ when $|U| \le 15$.
+
+The merged PR reports a clean Lean build with no `sorry` or custom axioms. Build target `PEqualNP.Outside.R_meta_5873_42`. Upstream base `3a5e62f4a793ff98401006be4a0b202394d393f4`.
 
 ### Union-closed sets constant
 
@@ -95,6 +102,16 @@ lake --wfail build 'FormalConjectures.OEIS.«79727»'
 
 In a Lean file importing that module, run `#print axioms OeisA79727.conjecture4_of_half_blocks` to inspect the dependencies of the reduction. Use a separate clean checkout or worktree for each patch.
 
+For L-meta-5873, start in a clean `pequalnp-proofs` checkout with the repositories cloned side by side.
+
+```sh
+git checkout --detach 3a5e62f4a793ff98401006be4a0b202394d393f4
+git apply ../formal-math-portfolio/contributions/pequalnp-23313.patch
+cd lean
+lake exe cache get
+lake build PEqualNP.Outside.R_meta_5873_42
+```
+
 ## License and attribution
 
-The archived patches come from Formal Conjectures and retain its [Apache 2.0 license](LICENSE) and upstream copyright notices. The linked problem sources and existing results are credited in the original Lean modules and pull requests.
+The archived patches retain the upstream repositories’ [Apache 2.0 license](LICENSE) and upstream copyright notices. The linked problem sources and existing results are credited in the original Lean modules and pull requests.
