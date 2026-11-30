@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,xcolor}
+\definecolor{ink}{HTML}{16374C}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\large\sffamily\color{ink} Technical report \hfill Lean 4 formalization}\par
+\vspace{3pt}\hrule\vspace{12pt}
+{\LARGE\bfseries A vertex-cover reduction for L-meta-5873}\par
+{\large Aaron Julien}\par
+\href{https://github.com/open-goat/pequalnp-proofs/pull/23313}{pequalnp-proofs PR \#23313}
+\quad $\cdot$ \quad Merged 26 November 2026
+
+\section{Statement}
+The theorem \texttt{PEqualNP.Outside.R\_meta\_5873\_42} reduces a vertex-cover
+extension problem on a fixed 11-vertex, 16-edge graph $G$. The circuit $C$
+has size at most $21$, satisfies \texttt{IsLeastAO} and \texttt{TopForm}, and
+has at least two junk gates. Using the upstream definitions, set
+\[
+U=\operatorname{Ustar}(G,C),\qquad
+B=2|\operatorname{centreless}(G,C)|+|\operatorname{junk}(G,C)|
+  +|\operatorname{orN}(G,C)\setminus\operatorname{lam}(G,C)|.
+\]
+Assume $4\le B$, $|U|\le B$, and $B<2|U|$. Let $H$ be $G$ with the
+edges in $U$ deleted and put $q=B-|U|$. The goal is to find a minimum
+vertex cover $K$ of $H$ and a set $X$ of at most $q$ vertices such that
+$K\cup X$ covers $G$.
+
+\section{Finite certificate}
+Every cover $K$ of $H$ covers at least $16-|U|$ edges of $G$. Lean checks
+that each of 22 listed bit masks represents a cover $T$ of $G$. For each
+of the $2^{11}=2048$ masks for $K$, it checks the implications below
+using \texttt{decide +kernel}. Each row guarantees a listed cover $T$
+with the given bound on $|T\setminus K|$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Budget regime & Edges covered by $K$, at least & $|T\setminus K|$, at most \\
+\midrule
+$q\ge 7$ & --- & $7$ \\
+$|U|\le 15$ and $q\ge 6$ & $1$ & $6$ \\
+$|U|\le 11$ and $q\ge 5$ & $5$ & $5$ \\
+$|U|\le 7$ and $q\ge 4$ & $9$ & $4$ \\
+$|U|=4$ and $q=3$ & $12$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q\ge 7$ the fixed cover encoded by mask $501$ suffices. In every
+row, taking $X=T\setminus K$ gives $K\cup X=K\cup T$, which covers $G$.
+
+\section{Remaining hypotheses}
+Lean places the remaining cases in \texttt{hSmall} or \texttt{hMid}.
+Each hypothesis supplies the same existential conclusion.
+\begin{itemize}
+\item \texttt{hSmall} assumes $q\le 3$, with $q\le 2$ when $|U|=4$.
+\item \texttt{hMid} assumes $|U|\ge 8$ and $4\le q\le 6$, with
+$q=4$ when $|U|\le 11$ and $q\le 5$ when $|U|\le 15$.
+\end{itemize}
+The merged PR reports a clean build of
+\texttt{PEqualNP.Outside.R\_meta\_5873\_42} with no \texttt{sorry} or custom
+axioms. The portfolio README gives the upstream revision and build
+commands. The \href{https://github.com/open-goat/pequalnp-proofs/blob/69b33050bfb8ce3bed119f828a046d789a0e473a/lean/PEqualNP/Outside/R_meta_5873_42.lean}{pinned Lean source}
+contains the graph's edge list and the certificate masks.
+\end{document}
